@@ -120,9 +120,9 @@ function extractInstagramCaption(html: string): {
 }
 
 export async function POST(req: NextRequest) {
-  // if (!authenticate(req)) {
-  //   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  // }
+  if (!authenticate(req)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
   const body = await req.json();
   const { content, contentType } = body;
