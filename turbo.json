@@ -12,8 +12,6 @@
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },
-    "lint": {
-      "dependsOn": ["^lint"]
-    }
+    "lint": {}
   }
 }

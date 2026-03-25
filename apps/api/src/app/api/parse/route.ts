@@ -180,6 +180,7 @@ export async function POST(req: NextRequest) {
               .replace(/<\/script>/i, "");
             const parsed = JSON.parse(jsonStr);
             const recipe = Array.isArray(parsed)
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
               ? parsed.find((p: any) => p["@type"] === "Recipe")
               : parsed["@type"] === "Recipe"
                 ? parsed
@@ -206,7 +207,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const provider = getAIProvider();
+    const provider = await getAIProvider();
     const parsed = await provider.parseRecipe(
       textContent,
       contentType === "image" ? "image" : "text"

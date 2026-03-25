@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, timestamp, jsonb, pgEnum, uniqueIndex,
+  pgTable, uuid, text, timestamp, jsonb, pgEnum,
 } from "drizzle-orm/pg-core";
 
 // --- Enums ---

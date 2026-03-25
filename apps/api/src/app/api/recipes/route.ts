@@ -1,6 +1,6 @@
 import { db } from "@/db";
-import { recipes, recipeIngredients, ingredients } from "@/db/schema";
-import { sql, eq, and } from "drizzle-orm";
+import { recipes, recipeIngredients } from "@/db/schema";
+import { sql, eq } from "drizzle-orm";
 import { resolveIngredients } from "@/lib/ingredients";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -11,14 +11,15 @@ export async function GET(req: NextRequest) {
   const mealType = searchParams.get("mealType");
   const category = searchParams.get("category");
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const conditions: any[] = [];
 
   if (mealType) {
-    conditions.push(eq(recipes.mealType, mealType as any));
+    conditions.push(eq(recipes.mealType, mealType as typeof recipes.mealType.enumValues[number]));
   }
 
   if (category) {
-    conditions.push(eq(recipes.category, category as any));
+    conditions.push(eq(recipes.category, category as typeof recipes.category.enumValues[number]));
   }
 
   if (q) {

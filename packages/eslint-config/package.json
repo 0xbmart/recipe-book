@@ -2,8 +2,11 @@
   "name": "@recipe-book/eslint-config",
   "version": "0.0.0",
   "private": true,
-  "files": ["*.js"],
-  "devDependencies": {
+  "type": "module",
+  "exports": {
+    "./base": "./base.js"
+  },
+  "dependencies": {
     "eslint": "^9",
     "typescript-eslint": "^8"
   }

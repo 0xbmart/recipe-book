@@ -23,16 +23,17 @@ export interface AIProvider {
   parseRecipe(content: string, contentType: "text" | "image"): Promise<ParsedRecipe>;
 }
 
-export function getAIProvider(): AIProvider {
+export async function getAIProvider(): Promise<AIProvider> {
   const provider = process.env.AI_PROVIDER || "groq";
   switch (provider) {
-    case "anthropic":
-      // Dynamic import to avoid loading unused SDK
-      const { AnthropicProvider } = require("./anthropic");
+    case "anthropic": {
+      const { AnthropicProvider } = await import("./anthropic");
       return new AnthropicProvider();
+    }
     case "groq":
-    default:
-      const { GroqProvider } = require("./groq");
+    default: {
+      const { GroqProvider } = await import("./groq");
       return new GroqProvider();
+    }
   }
 }
